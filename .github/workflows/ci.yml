@@ -1,0 +1,21 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install CPU PyTorch
+        run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Install package
+        run: pip install -e ".[dev]"
+      - name: Tests (all four tasks + LoRA, on real data)
+        run: pytest -q
+      - name: Smoke-train each task for 1 epoch + ONNX export
+        run: |
+          python -m dlsuite.train vision --onnx --epochs 1
+          python -m dlsuite.train timeseries --epochs 1
+          python -m dlsuite.train text --lora --epochs 1
+          python -m dlsuite.train recsys --epochs 1

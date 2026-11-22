@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+runs/
+lightning_logs/
+mlflow.db
+mlruns/
+data/
+*.onnx
+.pytest_cache/
+*.egg-info/

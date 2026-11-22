@@ -1,0 +1,3 @@
+# Per-task overrides (optional). Defaults live in dlsuite/train.py.
+epochs: 5
+lr: 0.001
